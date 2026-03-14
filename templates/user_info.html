@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">📋 Today's Tasks</h4>
+          </div>
+
+          <div class="card-body">
+            <div class="list-group">
+              {% for task in task_list %}
+                <div class=" task-row list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="task-heading mb-1">{{ task.task_heading }}</h6>
+                    <small class="task-desc">{{ task.tasks }}</small>
+                  </div>
+                </div>
+              {% empty %}
+                <div class="list-group-item text-muted">No tasks available</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="card-footer text-muted text-center">View Only Mode 🔒</div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

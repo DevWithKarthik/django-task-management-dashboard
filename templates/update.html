@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h2>Edit Task</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label>Task Heading</label>
+          {{ form.task_heading }}
+        </div>
+
+        <div class="mb-3">
+          <label>Task Description</label>
+          {{ form.tasks }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+      </form>
+
+      <a href="{% url 'admin_info' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

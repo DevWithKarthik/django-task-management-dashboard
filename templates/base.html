@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" />
+    <title>Todo Task</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-primary mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="/">TASK MANAGER TOOL</a>
+
+        <div class="input-group" style="width:350px;">
+          <input type="text" id="taskSearch" class="form-control" placeholder="Search task..." />
+
+          <button class="btn btn-dark" onclick="searchTask()">Search</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="searchResults" class="shadow mb-3 p-2" style="display:none; position:relative; background:white; border-radius:6px;">
+        <button onclick="closeSearch()" style="position:absolute; top:5px; right:10px; border:none; background:none; font-size:18px; cursor:pointer;">❌</button>
+
+        <div id="searchResultsList" class="list-group mt-5"></div>
+      </div>
+    </div>
+
+    {% block content %}
+
+    {% endblock %}
+
+    <script src="{% static 'js/main.js' %}"></script>
+  </body>
+</html>
